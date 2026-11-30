@@ -1,0 +1,16 @@
+{
+  "publicUrl": "https://onoma.duckdns.org",
+  "ffmpegPath": "",
+  "ffprobePath": "",
+  "public": {
+    "bind": "127.0.0.1",
+    "port": 8080,
+    "trustProxy": true,
+    "tls": { "cert": "", "key": "" }
+  },
+  "admin": { "port": 8081 },
+  "duckdns": { "enabled": true, "domain": "onoma", "token": "", "intervalMin": 5 },
+  "music": { "folders": ["C:\\Users\\Esy\\Music"], "jingleFolder": "" },
+  "stream": { "stationName": "Το ραδιόφωνό μου", "bitrate": 128, "maxListeners": 20, "pauseWhenEmpty": false, "autoStart": true },
+  "invites": { "defaultDays": 30, "defaultMaxConcurrent": 2 }
+}

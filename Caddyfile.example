@@ -1,0 +1,8 @@
+# Αντίγραψε ως "Caddyfile", άλλαξε το όνομα και τρέξε:  caddy run --config Caddyfile
+# Το Caddy βγάζει και ανανεώνει μόνο του το πιστοποιητικό HTTPS (θέλει ανοιχτές τις θύρες 80 και 443).
+meinradio.duckdns.org {
+	reverse_proxy 127.0.0.1:8080 {
+		# Άμεση αποστολή του ήχου, χωρίς buffering
+		flush_interval -1
+	}
+}

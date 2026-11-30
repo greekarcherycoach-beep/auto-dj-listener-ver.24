@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f1220">
+<title>Dj Ape1 Remote</title>
+<style>
+:root{--bg:#f4f5fa;--card:#fff;--fg:#14172a;--sub:#5d6482;--line:#dfe2ee;--field:#eef0f8;--accent:#5b3df5;--accent-ink:#fff;--live:#e5484d;--ok:#1c9a68;--warn:#c9830d}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1220;--card:#181c30;--fg:#eef0fb;--sub:#a3a9c8;--line:#2a3050;--field:#20253f;--accent:#8b73ff;--accent-ink:#0b0d1a;--live:#ff6b6b;--ok:#4cd39c;--warn:#f0b04a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:max(12px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) calc(76px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+header img{width:34px;height:34px;border-radius:50%}
+header h1{font-size:17px;margin:0;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);color:var(--sub)}
+.badge.live{background:var(--live);border-color:var(--live);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);margin:0 0 6px}
+.np b{font-size:18px;display:block}
+.np span{color:var(--sub);font-size:14px}
+.bar{height:5px;background:var(--field);border-radius:3px;margin:10px 0 4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button{font:600 15px system-ui,sans-serif;border:1px solid var(--line);background:var(--field);color:var(--fg);border-radius:10px;padding:11px 14px;min-height:44px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button.live{background:var(--live);border-color:var(--live);color:#fff}
+button.sm{padding:6px 10px;min-height:36px;font-size:14px}
+button:disabled{opacity:.45}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input,select{font:16px system-ui,sans-serif;width:100%;padding:11px 12px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--fg)}
+ol{list-style:none;margin:0;padding:0}
+li{display:flex;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+li .tx{flex:1;min-width:0}li .tx b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+li .tx span{display:block;color:var(--sub);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mb{display:inline-block;padding:0 7px;border-radius:999px;font-size:11.5px;border:1px solid var(--line);margin-right:4px}
+.mb.g{border-color:var(--ok);color:var(--ok)}.mb.a{border-color:var(--warn);color:var(--warn)}.mb.r{border-color:var(--live);color:var(--live)}
+.empty{color:var(--sub);padding:8px 0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));gap:4px;z-index:5}
+nav button{flex:1;border:0;background:none;padding:8px 2px;font-size:13px;position:relative;border-radius:8px}
+nav button[aria-selected=true]{background:var(--accent);color:var(--accent-ink)}
+nav .n{position:absolute;top:2px;right:8px;background:var(--live);color:#fff;border-radius:999px;font-size:11px;min-width:18px;padding:0 5px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:#111;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:9;max-width:90%}
+[hidden]{display:none!important}
+.hint{color:var(--sub);font-size:13px}
+.gap{display:flex;flex-direction:column;gap:8px}
+</style>
+</head>
+<body>
+<header><img src="logo.jpg" alt=""><h1 id="st">Dj Ape1</h1><span class="badge" id="badge">OFF AIR</span></header>
+
+<div class="card np">
+  <h2 id="npLbl">Τώρα παίζει</h2>
+  <b id="npT">—</b><span id="npA"></span>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="row" style="justify-content:space-between"><span class="hint" id="npMeta"></span><span class="hint" id="npLeft"></span></div>
+  <div class="row" style="margin-top:10px">
+    <button id="bSkip">⏭ Επόμενο</button>
+    <button id="bLive" class="primary">● Έναρξη Live</button>
+  </div>
+  <div class="hint" id="info" style="margin-top:8px"></div>
+</div>
+
+<section id="v-queue">
+  <div class="card"><h2>Σειρά</h2><ol id="queue"></ol></div>
+</section>
+
+<section id="v-add" hidden>
+  <div class="card gap">
+    <h2>Βρες κομμάτι</h2>
+    <input id="q" type="search" placeholder="Τίτλος ή καλλιτέχνης" aria-label="Αναζήτηση" autocomplete="off">
+    <div class="row"><select id="genre" aria-label="Είδος" style="flex:1"></select><select id="compat" aria-label="Συμβατότητα key" style="flex:1"><option value="">Όλα τα keys</option><option value="1">Συμβατά key</option><option value="boost">Συμβατά και +2</option></select></div>
+    <ol id="res"></ol>
+    <button id="more" class="sm" hidden>Περισσότερα</button>
+  </div>
+</section>
+
+<section id="v-pl" hidden>
+  <div class="card gap">
+    <h2>Playlists</h2>
+    <ol id="pls"></ol>
+    <div class="row"><input id="plName" placeholder="Όνομα για αποθήκευση της σειράς" aria-label="Όνομα playlist" style="flex:1;min-width:160px"><button id="plSave" class="sm">Αποθήκευση σειράς</button></div>
+  </div>
+</section>
+
+<section id="v-req" hidden>
+  <div class="card"><h2>Αιτήματα ακροατών</h2><ol id="reqs"></ol></div>
+</section>
+
+<nav role="tablist" aria-label="Ενότητες">
+  <button role="tab" data-v="queue" aria-selected="true">Σειρά</button>
+  <button role="tab" data-v="add" aria-selected="false">Προσθήκη</button>
+  <button role="tab" data-v="pl" aria-selected="false">Playlists</button>
+  <button role="tab" data-v="req" aria-selected="false">Αιτήματα<span class="n" id="nReq" hidden>0</span></button>
+</nav>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var base=location.pathname.replace(/\/?$/,'/');
+var S=null,view='queue',polled=0,toastT,F={off:0};
+function el(t,a){var e=document.createElement(t),k;a=a||{};for(k in a){var v=a[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else if(k==='text')e.textContent=v;else e.setAttribute(k,v===true?'':v)}
+  for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c==null||c===false)continue;if(Array.isArray(c))c.forEach(function(x){if(x)e.appendChild(x)});else e.appendChild(c.nodeType?c:document.createTextNode(String(c)))}return e}
+function api(m,p,b){return fetch(base+'api/'+p,{method:m,headers:{'Content-Type':'application/json','X-AutoDJ':'1'},body:b!==undefined?JSON.stringify(b):undefined,cache:'no-store'}).then(function(r){return r.json().catch(function(){return null}).then(function(j){if(!r.ok)throw new Error((j&&j.error)||('HTTP '+r.status));return j})})}
+function toast(m){var t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},2600)}
+function fail(e){toast('Σφάλμα: '+(e&&e.message||e))}
+function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function live(){return !!(S&&S.live&&S.live.on)}
+
+function poll(){return api('GET','state').then(function(s){S=s;polled=Date.now();render()},function(e){$('#info').textContent='Χάθηκε η σύνδεση… '+e.message})}
+function render(){
+  $('#st').textContent=S.stationName;
+  var b=$('#badge');b.textContent=live()?'● LIVE':(S.onAir?'ON AIR':'OFF AIR');b.className='badge'+(live()?' live':'');
+  var n=S.now;$('#npT').textContent=n?n.title:(S.onAir?'Φόρτωση…':'Εκτός εκπομπής');$('#npA').textContent=n&&n.kind!=='jingle'?n.artist:'';
+  $('#npMeta').textContent=n?[n.genre,n.keyText?'Key '+n.keyText:'',n.bpm>0?n.bpm+' BPM':''].filter(Boolean).join(' · '):'';
+  $('#bSkip').disabled=!n;
+  var lb=$('#bLive');lb.textContent=live()?'■ Τέλος Live':'● Έναρξη Live';lb.className=live()?'live':'primary';
+  $('#info').textContent=live()?'Το πρόγραμμα παρακάμπτεται. Παίζουν όσα βάζεις εσύ.':'Παίζει το πρόγραμμα του σταθμού · '+S.listeners+' ακροατές';
+  tick();
+  var nr=S.requests.length,nb=$('#nReq');nb.hidden=!nr;nb.textContent=nr;
+  if(view==='queue')renderQueue();if(view==='req')renderReqs();
+  Array.prototype.forEach.call(document.querySelectorAll('#res .act,#pls .act'),function(x){x.disabled=!live()&&x.dataset.live==='1'});
+}
+function tick(){
+  var n=S&&S.now;if(!n){$('#bar').style.width='0';$('#npLeft').textContent='';return}
+  var pos=n.posSec+(Date.now()-polled)/1000,dur=n.durSec||0;
+  $('#bar').style.width=dur?Math.min(100,pos/dur*100)+'%':'0';$('#npLeft').textContent=dur?'-'+fmt(dur-pos):'';
+}
+setInterval(tick,500);setInterval(poll,2500);
+
+function qItem(en,lock){
+  var on=live();
+  var meta=[en.kind==='jingle'?'Jingle':en.genre,en.bpm>0?en.bpm+' BPM':'',en.keyText||''].filter(Boolean).join(' · ');
+  var act=function(path,body){return function(){api('POST',path,body).then(poll,fail)}};
+  var btns=on?(lock?[el('span',{class:'hint',text:'έτοιμο'}),el('button',{class:'sm',title:'Πίσω στην ουρά','aria-label':'Πίσω στην ουρά',onclick:act('live/move',{eid:en.eid,to:'down'}),text:'↩'}),el('button',{class:'sm','aria-label':'Αφαίρεση',onclick:act('live/remove',{eid:en.eid}),text:'✕'})]
+    :[el('button',{class:'sm','aria-label':'Πρώτο',onclick:act('live/move',{eid:en.eid,to:'top'}),text:'⤒'}),el('button',{class:'sm','aria-label':'Πάνω',onclick:act('live/move',{eid:en.eid,to:'up'}),text:'↑'}),el('button',{class:'sm','aria-label':'Κάτω',onclick:act('live/move',{eid:en.eid,to:'down'}),text:'↓'}),el('button',{class:'sm','aria-label':'Αφαίρεση',onclick:act('live/remove',{eid:en.eid}),text:'✕'})])
+    :(lock?[el('span',{class:'hint',text:'έτοιμο'})]:[el('button',{class:'sm','aria-label':'Πρώτο',onclick:act('queue/top',{eid:en.eid}),text:'⤒'}),el('button',{class:'sm','aria-label':'Άλλο κομμάτι',onclick:act('queue/replace',{eid:en.eid}),text:'↻'}),el('button',{class:'sm','aria-label':'Αφαίρεση',onclick:act('queue/remove',{eid:en.eid}),text:'✕'})]);
+  return el('li',{},el('div',{class:'tx'},el('b',{text:en.title}),el('span',{text:en.artist+' · '+meta})),btns);
+}
+function renderQueue(){
+  var ls=$('#queue'),sig=JSON.stringify([live(),S.next&&S.next.eid,S.queue.map(function(q){return q.eid})]);
+  if(ls.dataset.sig===sig)return;ls.dataset.sig=sig;ls.textContent='';
+  var items=[];if(S.next)items.push([S.next,true]);S.queue.forEach(function(q){items.push([q,false])});
+  if(!items.length)ls.appendChild(el('li',{class:'empty',text:live()?'Η σειρά είναι άδεια. Πήγαινε στην Προσθήκη.':'Η ουρά είναι άδεια.'}));
+  items.forEach(function(x){ls.appendChild(qItem(x[0],x[1]))});
+}
+function badges(t){var o=[];
+  if(t.keyCompat===1)o.push(el('span',{class:'mb g',text:'key ✓'}));else if(t.keyCompat===0.5)o.push(el('span',{class:'mb a',text:'key +2'}));else if(t.keyCompat===0)o.push(el('span',{class:'mb r',text:'key ✗'}));
+  if(t.bpmDiff!=null)o.push(el('span',{class:'mb '+(t.bpmDiff<=6?'g':t.bpmDiff<=12?'a':'r'),text:'Δ'+t.bpmDiff+'%'}));return o}
+function search(append){
+  var qs=['limit=25','offset='+F.off,'sort='+($('#q').value?'title':'match')];
+  if($('#q').value)qs.push('q='+encodeURIComponent($('#q').value));if($('#genre').value)qs.push('genre='+encodeURIComponent($('#genre').value));if($('#compat').value)qs.push('compat='+$('#compat').value);
+  api('GET','live/tracks?'+qs.join('&')).then(function(d){
+    var ls=$('#res');if(!append)ls.textContent='';
+    if(!d.items.length&&!append)ls.appendChild(el('li',{class:'empty',text:'Δεν βρέθηκε κάτι.'}));
+    d.items.forEach(function(t){
+      var add=function(w){return function(){api('POST',live()?'live/add':'queue/add',live()?{id:t.id,where:w}:{id:t.id}).then(function(){toast(w==='now'?'Παίζει τώρα':'Μπήκε: '+t.title);poll()},fail)}};
+      ls.appendChild(el('li',{},el('div',{class:'tx'},el('b',{text:t.title}),el('span',{},t.artist+' · '+[t.bpm>0?t.bpm+' BPM':'',t.keyText?'Key '+t.keyText:''].filter(Boolean).join(' · ')+' ',badges(t))),
+        live()?[el('button',{class:'sm act',onclick:add('now'),text:'Τώρα'}),el('button',{class:'sm act',onclick:add('next'),text:'Επόμ.'}),el('button',{class:'sm primary act',onclick:add('end'),text:'+'})]:el('button',{class:'sm primary act',onclick:add('next'),text:'Επόμενο'})));
+    });
+    $('#more').hidden=F.off+25>=d.total;
+  },fail);
+}
+var qT;$('#q').addEventListener('input',function(){clearTimeout(qT);qT=setTimeout(function(){F.off=0;search()},300)});
+$('#genre').addEventListener('change',function(){F.off=0;search()});$('#compat').addEventListener('change',function(){F.off=0;search()});
+$('#more').addEventListener('click',function(){F.off+=25;search(true)});
+function loadPl(){
+  api('GET','playlists').then(function(l){
+    var ls=$('#pls');ls.textContent='';
+    if(!l.length)ls.appendChild(el('li',{class:'empty',text:'Δεν υπάρχουν playlists. Αποθήκευσε τη σειρά παρακάτω.'}));
+    l.forEach(function(p){
+      var go=function(mode){return function(){api('POST','live/playlist',{id:p.id,mode:mode}).then(function(r){toast('Μπήκαν '+r.added+' κομμάτια');poll()},fail)}};
+      ls.appendChild(el('li',{style:'flex-wrap:wrap'},el('div',{class:'tx'},el('b',{text:p.name}),el('span',{text:p.count+' κομμάτια · '+fmt(p.len)})),
+        el('button',{class:'sm act','data-live':'1',onclick:go('end'),disabled:!live(),text:'+ Στη σειρά'}),el('button',{class:'sm act','data-live':'1',onclick:go('replace'),disabled:!live(),text:'Αντικατάσταση'}),
+        el('button',{class:'sm','aria-label':'Διαγραφή',onclick:function(){if(this.dataset.c){api('POST','playlists/'+p.id,{delete:true}).then(loadPl,fail)}else{this.dataset.c='1';this.textContent='Σίγουρα;'}},text:'✕'})));
+    });
+  },fail);
+}
+$('#plSave').addEventListener('click',function(){var n=$('#plName').value.trim();if(!n){toast('Γράψε ένα όνομα.');return}api('POST','playlists',{name:n,from:'queue'}).then(function(){$('#plName').value='';toast('Αποθηκεύτηκε');loadPl()},fail)});
+function renderReqs(){
+  var ls=$('#reqs'),sig=JSON.stringify(S.requests.map(function(r){return r.rid}));if(ls.dataset.sig===sig)return;ls.dataset.sig=sig;ls.textContent='';
+  if(!S.requests.length)ls.appendChild(el('li',{class:'empty',text:'Δεν υπάρχουν αιτήματα.'}));
+  S.requests.forEach(function(r){
+    var go=function(a){return function(){api('POST','requests/'+r.rid,{action:a}).then(function(){toast(a==='reject'?'Απορρίφθηκε':'Εγκρίθηκε');poll()},fail)}};
+    ls.appendChild(el('li',{style:'flex-wrap:wrap'},el('div',{class:'tx'},el('b',{text:r.title}),el('span',{text:r.artist+' · από '+r.by})),
+      el('button',{class:'sm',onclick:go('next'),text:'Επόμενο'}),el('button',{class:'sm primary',onclick:go('end'),text:'Στη σειρά'}),el('button',{class:'sm','aria-label':'Απόρριψη',onclick:go('reject'),text:'✕'})));
+  });
+}
+$('#bSkip').addEventListener('click',function(){api('POST','skip',{}).then(function(){toast('Επόμενο');poll()},fail)});
+$('#bLive').addEventListener('click',function(){
+  if(live()){if(!this.dataset.c){this.dataset.c='1';this.textContent='Πάτα ξανά για τέλος';var b=this;setTimeout(function(){delete b.dataset.c;render()},3000);return}delete this.dataset.c;api('POST','live/stop',{}).then(function(){toast('Τέλος Live');poll()},fail)}
+  else api('POST','live/start',{whenEmpty:'auto'}).then(function(){toast('Live ξεκίνησε');poll()},fail);
+});
+Array.prototype.forEach.call(document.querySelectorAll('nav [data-v]'),function(b){b.addEventListener('click',function(){
+  view=b.dataset.v;Array.prototype.forEach.call(document.querySelectorAll('nav [data-v]'),function(x){x.setAttribute('aria-selected',String(x===b))});
+  ['queue','add','pl','req'].forEach(function(n){$('#v-'+n).hidden=n!==view});
+  if(view==='add')search();if(view==='pl')loadPl();$('#queue').dataset.sig='';$('#reqs').dataset.sig='';if(S)render();
+})});
+api('GET','genres').then(function(g){var s=$('#genre');s.appendChild(el('option',{value:'',text:'Όλα τα είδη'}));g.forEach(function(x){s.appendChild(el('option',{value:x.name,text:x.name}))})},function(){});
+poll();
+})();
+</script>
+</body>
+</html>
